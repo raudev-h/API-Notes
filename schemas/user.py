@@ -32,6 +32,10 @@ class UserUpdateProfile(BaseModel):
     name: Annotated[str | None, Field(min_length=2)] = None
     email: EmailStr | None = None
 
+class UserLogin(BaseModel):
+    email:EmailStr
+    password:str
+
 class UserResponse(BaseModel):
     id: UUID
     name:str
