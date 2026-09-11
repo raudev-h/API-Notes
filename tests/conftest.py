@@ -60,6 +60,27 @@ async def client(db_session):
     app.dependency_overrides.clear()
 
 @pytest_asyncio.fixture
+async def created_user(db_session:AsyncSession):
+    user = User(
+        name=USER_DATA["name"],
+        email=USER_DATA["email"],
+        password=get_password_hash(USER_DATA["password"])
+    )
+
+    db_session.add(user)
+    await db_session.flush()
+    await db_session.refresh(user)
+
+    return {
+        "id":str(user.id),
+        "name":user.name,
+        "email":user.email,
+        "plain_password":USER_DATA["password"],
+        "hashed_password":user.password,
+        "is_active":user.is_active
+    }
+
+@pytest_asyncio.fixture
 async def auth_client(client: AsyncClient):
     await client.post("/auth/register", json=USER_DATA)
 
