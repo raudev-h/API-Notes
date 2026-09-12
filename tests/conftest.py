@@ -8,13 +8,8 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from main import app
 from core.database import get_db, Base
+from tests.data import USER_DATA
 
-USER_DATA = {
-    "name": "Test",
-    "email": "test@test.com",
-    "password": "password123",
-    "confirm_password": "password123",
-}
 
 @pytest_asyncio.fixture(scope="function", autouse=True)
 async def  setup_database():

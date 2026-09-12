@@ -2,7 +2,7 @@ import pytest
 from services.auth_service import login, register
 from schemas import Token, UserLogin, UserCreate
 from core import UnauthorizedException, ConflictException
-from conftest import USER_DATA
+from tests.data import USER_DATA
 from core.security import verify_password
 from repositories.user_repository import get_by_email
 
@@ -43,7 +43,7 @@ async def test_register_with_correct_data(db_session):
     )
     user = await register(user_data, db_session)
 
-    persisted_user = get_by_email(db_session, user_data.email)
+    persisted_user = await get_by_email(db_session, user_data.email)
 
     assert verify_password(user_data.password, user.password)
     assert user.email == user_data.email
