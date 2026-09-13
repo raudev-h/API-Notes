@@ -6,10 +6,9 @@ class AppException(Exception):
         self.message = message
         super().__init__(message)
 
-class UnauthorizedException(AppException):
-    status_code = 400
-
 class BadRequestException(AppException):
+    status_code = 400
+class UnauthorizedException(AppException):
     status_code = 401
 
 class NotFoundException(AppException):
