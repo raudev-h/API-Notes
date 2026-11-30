@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marginalia — a personal archive</title>
+<meta name="description" content="A small archive for the things worth keeping.">
+<meta name="color-scheme" content="light dark">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,200..700;1,6..72,200..700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23F2EBDD'/%3E%3Crect x='18' y='24' width='64' height='5' fill='%23C03A22'/%3E%3Crect x='18' y='46' width='46' height='3' fill='%2317140F'/%3E%3Crect x='18' y='60' width='58' height='3' fill='%2317140F'/%3E%3Crect x='18' y='74' width='30' height='3' fill='%2317140F'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     BOOT — held until the first session check resolves
+     ══════════════════════════════════════════════════════════ -->
+<div class="boot" id="boot">
+  <div class="boot__mark">M</div>
+  <div class="boot__rule"></div>
+  <span class="boot__label">opening the drawer</span>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VIEW — THE FRONT DESK (auth)
+     ══════════════════════════════════════════════════════════ -->
+<main class="auth" id="view-auth" hidden>
+
+  <section class="auth__marquee">
+    <div class="auth__brandblock">
+      <p class="eyebrow">Personal archive &nbsp;·&nbsp; est. MMXXVI</p>
+      <h1 class="wordmark">Margi<span class="wordmark__wonk">n</span>alia</h1>
+      <div class="rule rule--double"></div>
+      <p class="epigraph">Everything worth keeping <em>begins</em><br>as a note in the margin.</p>
+    </div>
+
+    <ol class="ledger">
+      <li><span class="ledger__no">01</span><span>Five hundred characters. Not a word more.</span></li>
+      <li><span class="ledger__no">02</span><span>One card per idea. File it, find it later.</span></li>
+      <li><span class="ledger__no">03</span><span>The drawer is yours alone.</span></li>
+    </ol>
+
+    <div class="stamp stamp--lg" aria-hidden="true">
+      <span class="stamp__top">private</span>
+      <strong class="stamp__big">ARCHIVE</strong>
+      <span class="stamp__bot">no. 001</span>
+    </div>
+  </section>
+
+  <section class="auth__panel">
+    <div class="panel">
+
+      <nav class="tabs" role="tablist" aria-label="Account">
+        <button type="button" class="tabs__btn is-on" data-mode="login" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" class="tabs__btn" data-mode="register" role="tab" aria-selected="false">Open an account</button>
+      </nav>
+
+      <form class="form" id="form-auth" novalidate>
+        <p class="form__lede" id="auth-lede">Return to your drawer.</p>
+
+        <label class="field" data-only="register">
+          <span class="field__label">Name</span>
+          <input class="field__input" name="name" type="text" autocomplete="name" minlength="2" placeholder="Ada Lovelace">
+        </label>
+
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input class="field__input" name="email" type="email" autocomplete="email" required placeholder="you@somewhere.net">
+        </label>
+
+        <label class="field">
+          <span class="field__label">Password</span>
+          <input class="field__input" name="password" type="password" autocomplete="current-password" required placeholder="at least eight characters">
+        </label>
+
+        <label class="field" data-only="register">
+          <span class="field__label">Confirm password</span>
+          <input class="field__input" name="confirm_password" type="password" autocomplete="new-password" placeholder="once more">
+        </label>
+
+        <p class="form__error" id="auth-error" role="alert" hidden></p>
+
+        <button class="btn btn--ink btn--block" type="submit" id="auth-submit">
+          <span class="btn__text">Sign in</span>
+          <span class="btn__spin" aria-hidden="true"></span>
+        </button>
+
+        <p class="form__foot">
+          <span data-only="login">No drawer yet? <button type="button" class="linkish" data-goto="register">Open an account</button></span>
+          <span data-only="register">Already filed? <button type="button" class="linkish" data-goto="login">Sign in</button></span>
+        </p>
+      </form>
+
+    </div>
+  </section>
+</main>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VIEW — THE ARCHIVE (app)
+     ══════════════════════════════════════════════════════════ -->
+<div class="shell" id="view-app" hidden>
+
+  <!-- ── spine ── -->
+  <aside class="rail">
+    <div class="rail__mark" title="Marginalia">M</div>
+    <div class="rail__spine" aria-hidden="true"><span>MARGINALIA</span></div>
+    <div class="rail__foot">
+      <button class="rail__btn" id="btn-theme" title="Toggle night ink" aria-label="Toggle night ink">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="currentColor"/></svg>
+      </button>
+      <button class="rail__avatar" id="btn-profile" title="Your details" aria-label="Your details">··</button>
+    </div>
+  </aside>
+
+  <!-- ── the drawer ── -->
+  <section class="index">
+    <header class="index__head">
+      <div>
+        <p class="eyebrow">The drawer</p>
+        <h2 class="index__h">Index</h2>
+      </div>
+      <div class="stamp" id="stamp-count" aria-live="polite">
+        <span class="stamp__top">filed</span>
+        <strong class="stamp__big" id="stamp-n">0</strong>
+        <span class="stamp__bot">cards</span>
+      </div>
+    </header>
+
+    <div class="index__tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search the drawer" aria-label="Search notes" autocomplete="off">
+      </label>
+      <button class="btn btn--new" id="btn-new" title="New card (Ctrl+Shift+N)">
+        <span aria-hidden="true">＋</span> New card
+      </button>
+    </div>
+
+    <ol class="cards" id="cards" aria-label="Your notes"></ol>
+
+    <div class="drawer-empty" id="drawer-empty" hidden>
+      <div class="rule"></div>
+      <p class="drawer-empty__t" id="drawer-empty-t">The drawer is empty.</p>
+      <p class="drawer-empty__s" id="drawer-empty-s">Start with one card. It only has to hold one thought.</p>
+    </div>
+  </section>
+
+  <!-- ── the desk ── -->
+  <section class="desk">
+
+    <div class="desk__empty" id="desk-empty">
+      <div class="desk__empty-inner">
+        <p class="eyebrow">Nothing on the desk</p>
+        <p class="desk__empty-big">Pull a card<br>from the drawer.</p>
+        <div class="rule rule--double"></div>
+        <p class="desk__empty-hint">
+          <kbd>Ctrl</kbd><kbd>⇧</kbd><kbd>N</kbd> new card
+          &nbsp;·&nbsp; <kbd>Ctrl</kbd><kbd>S</kbd> save
+          &nbsp;·&nbsp; <kbd>Esc</kbd> put it back
+        </p>
+      </div>
+    </div>
+
+    <article class="sheet" id="sheet" hidden>
+      <div class="sheet__clip" aria-hidden="true"></div>
+
+      <header class="sheet__head">
+        <input class="sheet__title" id="note-title" type="text" maxlength="225" placeholder="Untitled card" aria-label="Note title" spellcheck="false">
+        <p class="sheet__meta">
+          <span id="meta-created">—</span>
+          <span class="sheet__dot" aria-hidden="true">·</span>
+          <span id="meta-updated">—</span>
+          <span class="dirty" id="dirty" hidden><i></i>unsaved</span>
+        </p>
+      </header>
+
+      <div class="sheet__paper">
+        <textarea class="sheet__body" id="note-content" maxlength="500" placeholder="Write it down before it goes." aria-label="Note content"></textarea>
+      </div>
+
+      <footer class="sheet__foot">
+        <div class="gauges">
+          <span class="gauge" id="gauge-title"><b>0</b>/225 title</span>
+          <span class="gauge" id="gauge-content"><b>0</b>/500 body</span>
+        </div>
+        <div class="sheet__actions">
+          <button class="btn btn--ghost btn--danger" id="btn-delete" type="button">Discard</button>
+          <button class="btn btn--ink" id="btn-save" type="button">
+            <span class="btn__text">Save card</span>
+            <span class="btn__spin" aria-hidden="true"></span>
+          </button>
+        </div>
+      </footer>
+    </article>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     DIALOGS
+     ══════════════════════════════════════════════════════════ -->
+<dialog class="modal" id="modal-profile" aria-label="Your details">
+  <button class="modal__x" type="button" data-close aria-label="Close">✕</button>
+  <p class="eyebrow">Card holder</p>
+  <h3 class="modal__h">Your details</h3>
+  <div class="rule rule--double"></div>
+
+  <form class="form form--tight" id="form-profile" novalidate>
+    <label class="field">
+      <span class="field__label">Name</span>
+      <input class="field__input" name="name" type="text" minlength="2" required>
+    </label>
+    <label class="field">
+      <span class="field__label">Email</span>
+      <input class="field__input" name="email" type="email" required>
+    </label>
+
+    <dl class="specs">
+      <div><dt>Member since</dt><dd id="pf-since">—</dd></div>
+      <div><dt>Status</dt><dd id="pf-status">—</dd></div>
+    </dl>
+
+    <p class="form__error" id="profile-error" role="alert" hidden></p>
+
+    <div class="modal__actions">
+      <button class="btn btn--ghost" type="button" id="btn-logout">Sign out</button>
+      <button class="btn btn--ink" type="submit"><span class="btn__text">Save details</span><span class="btn__spin" aria-hidden="true"></span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal--sm" id="modal-confirm" aria-label="Confirm discard">
+  <p class="eyebrow">Destroy record</p>
+  <h3 class="modal__h">Discard this card?</h3>
+  <div class="rule rule--double"></div>
+  <p class="modal__p">“<span id="confirm-title">Untitled</span>” will be pulled from the drawer for good.</p>
+  <div class="modal__actions">
+    <button class="btn btn--ghost" type="button" data-close>Keep it</button>
+    <button class="btn btn--stamp" type="button" id="confirm-yes">Discard it</button>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
